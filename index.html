@@ -1,165 +1,995 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; base-uri 'none'; form-action 'none'">
-<meta name="referrer" content="no-referrer">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BountyBear Portfolio</title>
-<meta name="claude:search" content="Portfolio of BountyBear, a Minecraft Skript developer and owner of Syntax Studios. Shows projects including Bliss Chapter 3 Remake, skills and contact handles. A dark, honey-accented single page.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=DM+Sans:wght@400;500;700&display=swap">
-<style>
-:root{--bg:#0f0c1a;--card:rgba(255,255,255,.05);--line:rgba(255,255,255,.11);--text:#f6f1ff;--mute:#b9afd0;--honey:#ffc247;--pink:#ff7eb6;--violet:#9b8cff;--mint:#5ee6b5}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background-color:var(--bg);background-image:radial-gradient(900px 500px at 10% -5%,rgba(155,140,255,.28),transparent 70%),radial-gradient(800px 500px at 100% 10%,rgba(255,126,182,.18),transparent 70%);color:var(--text);font:16px/1.65 'DM Sans',system-ui,sans-serif}
-main{max-width:980px;margin:auto;padding:24px 20px 56px}
-h1,h2{font-family:Silkscreen,monospace;line-height:1.2}
-h2{font-size:1.25rem;margin:56px 0 20px;display:flex;align-items:center;gap:14px}
-h2::before{content:"";width:14px;height:14px;background:var(--honey);box-shadow:6px 6px 0 var(--pink)}
-h2::after{content:"";flex:1;height:1px;background:var(--line)}
-a{color:var(--honey)}
-a:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
-p{margin:0 0 10px}
-header{text-align:center;padding:64px 16px 40px}
-h1{font-size:clamp(2.4rem,10vw,5rem);margin:0 0 14px;background:linear-gradient(90deg,var(--honey),var(--pink),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
-header p{max-width:560px;margin:0 auto 22px;color:var(--mute);font-size:1.08rem}
-header strong{color:var(--text)}
-.btn{display:inline-block;background:linear-gradient(90deg,var(--honey),#ff9f6b);color:#1b1026;font-weight:700;padding:11px 22px;border-radius:999px;text-decoration:none;margin:6px;transition:transform .2s,box-shadow .2s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(255,159,107,.35)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px}
-.card{--a:var(--violet);background:var(--card);border:1px solid var(--line);border-top:3px solid var(--a);border-radius:16px;padding:22px;display:flex;flex-direction:column;align-items:flex-start;transition:transform .2s,border-color .2s,box-shadow .2s}
-.grid .card:hover{transform:translateY(-4px);border-color:var(--a);box-shadow:0 14px 34px rgba(0,0,0,.4)}
-.grid .card:nth-child(4n+2){--a:var(--pink)}
-.grid .card:nth-child(4n+3){--a:var(--mint)}
-.grid .card:nth-child(4n+4){--a:var(--honey)}
-.card.featured{--a:var(--honey);grid-column:1/-1;background:linear-gradient(135deg,rgba(255,194,71,.14),rgba(155,140,255,.1))}
-.icon{margin-bottom:14px;shape-rendering:crispEdges;filter:drop-shadow(0 0 10px rgba(155,140,255,.45))}
-img.icon{object-fit:contain}
-.card h3{margin:0 0 8px;font-size:1.15rem;line-height:1.35}
-.card p{color:var(--mute)}
-.card strong{color:var(--text)}
-.status{display:inline-block;font-size:.78rem;border:1px solid var(--line);border-radius:999px;padding:2px 11px}
-.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:12px 0 4px}
-.tags li{background:rgba(255,255,255,.08);border-radius:999px;padding:2px 11px;font-size:.8rem;color:var(--mute)}
-.card br{display:none}
-.card a:not(.btn){font-weight:500;margin-top:8px}
-.card .btn.small{font-size:.84rem;padding:7px 15px;margin:auto 0 0}
-.card a:not(.btn)+br+ul+a.btn,.card a.btn.small{margin-top:auto}
-.card a:not(.btn){margin-bottom:14px}
-footer{text-align:center;color:var(--mute);font-size:.85rem;margin-top:48px}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-</style>
-</head>
-<body>
-<main>
-<header>
-<h1>BountyBear</h1>
-<p>Minecraft Skript developer and owner of <strong>Syntax Studios</strong> (formerly EvokerCord). I build remakes of SMP experiences and lead the team behind them.</p>
-<a rel="noopener noreferrer" class="btn" href="https://github.com/EvokerCord">Our GitHub</a>
-<a rel="noopener noreferrer" class="btn" href="https://discord.gg/syntaxstudios">Join our Discord</a>
-</header>
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; img-src 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BountyBear Portfolio</title>
+    <meta
+      name="claude:search"
+      content="Portfolio of BountyBear, a Minecraft Skript developer and owner of Syntax Studios. Shows projects including Bliss Chapter 3 Remake, skills and contact handles. A loud, blocky page where a Flux gem fires beams at the projects."
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&family=Permanent+Marker&display=swap"
+    />
+    <script src="particles.js" defer blocking="render"></script>
+    <style>
+      /* --notch cuts the corners off in 8px steps, that's the pixel block shape used everywhere */
+      :root {
+        --ink: #06101c;
+        --ink-2: #0d1d30;
+        --flux: #1fa2ff;
+        --deep: #0b63c9;
+        --cyan: #5ed7ff;
+        --honey: #ffc247;
+        --ember: #ff6a3d;
+        --red: #ff4b5c;
+        --bone: #f6f1e4;
+        --notch: polygon(
+          0 8px,
+          8px 8px,
+          8px 0,
+          calc(100% - 8px) 0,
+          calc(100% - 8px) 8px,
+          100% 8px,
+          100% calc(100% - 8px),
+          calc(100% - 8px) calc(100% - 8px),
+          calc(100% - 8px) 100%,
+          8px 100%,
+          8px calc(100% - 8px),
+          0 calc(100% - 8px)
+        );
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        background: var(--ink);
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        color: var(--bone);
+        font:
+          600 17px/1.5 Nunito,
+          system-ui,
+          sans-serif;
+        overflow-x: clip;
+      }
+      main {
+        overflow-x: clip;
+      }
+      h1,
+      h2,
+      h3,
+      p,
+      dl,
+      dd {
+        margin: 0;
+      }
+      h1,
+      h2,
+      h3,
+      .btn,
+      .links a,
+      .big {
+        font-family: "Permanent Marker", cursive;
+        font-weight: 400;
+      }
+      a {
+        color: inherit;
+      }
+      /* particles.js adds .intro while the intro plays, .await on blocks that haven't dropped yet,
+   and .fx on the body while effects are on */
+      .intro main {
+        visibility: hidden;
+      }
+      .await {
+        opacity: 0;
+      }
+      #fx {
+        position: fixed;
+        inset: 0;
+        z-index: 10;
+        pointer-events: none;
+        image-rendering: pixelated;
+      }
+      .fx {
+        cursor: crosshair;
+      }
+      .fx dd {
+        cursor: text;
+      }
+      .wrap {
+        max-width: 1360px;
+        margin: auto;
+        padding: 0 40px;
+      }
 
-<h2>Projects</h2>
-<div class="grid">
-<article class="card featured">
-<img class="icon" src="flux.png" alt="Flux gem" width="56" height="56">
-<h3>Bliss SMP Chapter 3 Remake</h3>
-<p class="status">Published · Skript coding and team lead</p>
-<p>A fan remake of Bliss SMP Chapter 3 for Minecraft 1.21.11, with gems, a Gold Gem, Binding Vows, custom particles and a team-made texture pack.</p>
-<a rel="noopener noreferrer" href="https://github.com/EvokerCord/Bliss-Chapter-3-Remake">View the repository</a><br>
-<ul class="tags"><li>Skript</li><li>Paper</li><li>Minecraft 1.21.11</li></ul>
-<a rel="noopener noreferrer" class="btn small" href="https://discord.gg/syntaxstudios">Find it on our Discord</a>
-</article>
-<article class="card">
-<h3>Friend or Foe Remake</h3>
-<p class="status">Discontinued</p>
-<p>A Skript server script for friend SMPs, designed around limited lives, rules for the mace, and PvP that switches on rarely and at random, with its timer in the action bar.</p>
-<a rel="noopener noreferrer" href="https://github.com/EvokerCord/Friend-Or-Foe-Remake">View the repository</a><br>
-<ul class="tags"><li>Skript</li><li>SkBee</li><li>SMP</li></ul>
-<a rel="noopener noreferrer" class="btn small" href="https://discord.gg/syntaxstudios">Find it on our Discord</a>
-</article>
+      /* Hero. The moving blue background is a canvas, drawn in particles.js */
+      header {
+        position: relative;
+        min-height: 100svh;
+        display: flex;
+        background: var(--deep);
+      }
+      #tunnel {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        image-rendering: pixelated;
+      }
+      header .wrap {
+        position: relative;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding-top: 32px;
+        padding-bottom: 64px;
+      }
+      .sr {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+      /* --s is the letter size. "BEAR" is about 2.7 letters wide, so everything right of 3.2 is free for the gem. */
+      .stage {
+        --s: clamp(60px, min(18.6vw, 28svh), 264px);
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+      h1 {
+        margin-left: 0.03em;
+        font-size: var(--s);
+        line-height: 0.92;
+        color: #fff;
+        padding-bottom: 0.1em;
+        text-shadow:
+          0 0.02em 0 #b9e9ff,
+          0 0.04em 0 #b9e9ff,
+          0 0.06em 0 var(--ink),
+          0 0.08em 0 var(--ink),
+          0 0.1em 0 var(--ink),
+          0 0.12em 0 var(--ink),
+          0 0.14em 0 var(--ink);
+      }
+      .word {
+        display: block;
+        white-space: nowrap;
+      }
+      h1 i {
+        display: inline-block;
+        font-style: normal;
+      }
+      /* Under "BOUNTY" and next to "BEAR", so it never covers the name */
+      #gem {
+        position: absolute;
+        top: calc(var(--s) * 0.92);
+        right: 0;
+        bottom: 0;
+        width: min(100% - var(--s) * 3.3, 52svh);
+        height: fit-content;
+        margin: auto 0;
+        padding: 0;
+        border: 0;
+        background: none;
+        cursor: pointer;
+      }
+      #gem img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1;
+        filter: drop-shadow(0 32px 0 rgba(6, 16, 28, 0.35));
+      }
+      #gem:focus-visible {
+        outline: 4px solid var(--honey);
+      }
+      .fx #gem img {
+        animation: bob 2.4s steps(12) infinite alternate;
+      }
+      @keyframes bob {
+        from {
+          transform: translateY(12px);
+        }
+        to {
+          transform: translateY(-12px);
+        }
+      }
+      .pitch,
+      .controls {
+        max-width: calc(var(--s) * 3.2);
+      }
+      .pitch {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+      .pitch p {
+        flex: 1 0 100%;
+        padding: 20px 28px;
+        background: var(--ink);
+        clip-path: var(--notch);
+        font-size: 18px;
+        line-height: 28px;
+      }
+      .pitch strong {
+        color: var(--honey);
+        font-weight: 800;
+      }
 
-<article class="card">
-<h3>Strength SMP S3 Remake</h3>
-<p class="status">Made by BountyBear</p>
-<p>The first-ever Skript remake of Strength SMP Season 3.</p>
-<a rel="noopener noreferrer" class="btn small" href="https://discord.gg/syntaxstudios">Find it on our Discord</a>
-</article>
-<article class="card">
-<h3>Strength SMP S4 Remake</h3>
-<p class="status">Made by BountyBear</p>
-<p>A free Strength Season 4 remake, tested on 1.21.11, with item display help from HyperDondon and a resource pack from doomwen's remake.</p>
-<a rel="noopener noreferrer" href="https://github.com/EvokerCord/Strength-S4-Remake">View the repository</a><br>
-<a rel="noopener noreferrer" class="btn small" href="https://discord.gg/syntaxstudios">Find it on our Discord</a>
-</article>
-<article class="card">
-<h3>Mace SMP (Sharpness 3 Maces)</h3>
-<p class="status">Coder, with Moonivyy</p>
-<p>A remake focused on the maces.</p>
-<a rel="noopener noreferrer" href="https://github.com/EvokerCord/Mace_Smp">View the repository</a><br>
-<a rel="noopener noreferrer" class="btn small" href="https://discord.gg/syntaxstudios">Find it on our Discord</a>
-</article>
-<article class="card">
-<h3>Lifesteal SMP</h3>
-<p class="status">Made by BountyBear</p>
-<p>Lifesteal with up to 20 hearts, heart loss on natural deaths and revival.</p>
-<a rel="noopener noreferrer" href="https://github.com/EvokerCord/Lifesteal-Smp-Skript">View the repository</a><br>
-<a rel="noopener noreferrer" class="btn small" href="https://discord.gg/syntaxstudios">Find it on our Discord</a>
-</article>
-<article class="card">
-<h3>SMP Essentials</h3>
-<p class="status">Made by BountyBear</p>
-<p>Commands to control pearls, shields, potions, maces, PvP and enchant limits.</p>
-<a rel="noopener noreferrer" href="https://github.com/EvokerCord/Smp-Essentials">View the repository</a><br>
-<a rel="noopener noreferrer" class="btn small" href="https://discord.gg/syntaxstudios">Find it on our Discord</a>
-</article>
-<article class="card">
-<h3>God Mace</h3>
-<p class="status">Skript project</p>
-<p>A super mace script, made for a friend and then released publicly.</p>
-<a rel="noopener noreferrer" href="https://github.com/EvokerCord/God-Mace-Skript">View the repository</a><br>
-<a rel="noopener noreferrer" class="btn small" href="https://discord.gg/syntaxstudios">Find it on our Discord</a>
-</article>
-<article class="card">
-<h3>Marks SMP Remake</h3>
-<p class="status">First remake</p>
-<p>My first remake, shared with the owner's permission.</p>
-<a rel="noopener noreferrer" href="https://github.com/EvokerCord/Marks-Smp-Remake">View the repository</a><br>
-<a rel="noopener noreferrer" class="btn small" href="https://discord.gg/syntaxstudios">Find it on our Discord</a>
-</article>
-<article class="card">
-<h3>Angel vs Demon SMP Remake</h3>
-<p class="status">Unfinished</p>
-<p>Roles, levels, deathban and a mace crafting event, shared with the owner's consent.</p>
-<a rel="noopener noreferrer" href="https://github.com/EvokerCord/Angel-vs-Demon-Smp-Remake">View the repository</a><br>
-<a rel="noopener noreferrer" class="btn small" href="https://discord.gg/syntaxstudios">Find it on our Discord</a>
-</article>
+      /* Buttons. --c is the color, particles.js reads it too for the debris */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        min-height: 72px;
+        padding: 0 28px 6px;
+        clip-path: var(--notch);
+        background: var(--c);
+        color: var(--ink);
+        font-size: 24px;
+        text-decoration: none;
+        box-shadow:
+          inset 0 6px 0 rgba(255, 255, 255, 0.55),
+          inset 0 -10px 0 rgba(6, 16, 28, 0.28);
+        transition: transform 0.12s;
+      }
+      .btn:hover {
+        transform: translateY(-4px);
+      }
+      .btn:active {
+        transform: translateY(4px);
+        box-shadow: inset 0 6px 0 rgba(6, 16, 28, 0.28);
+      }
+      .btn:focus-visible {
+        outline: 4px solid var(--ink);
+        outline-offset: -14px;
+      }
+      .honey {
+        --c: var(--honey);
+      }
+      .bone {
+        --c: var(--bone);
+      }
+      .cyan {
+        --c: var(--cyan);
+      }
+      .flux {
+        --c: var(--flux);
+      }
+      .ember {
+        --c: var(--ember);
+      }
+      .red {
+        --c: var(--red);
+      }
+      .controls {
+        position: relative;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+      }
+      .controls button {
+        height: 40px;
+        padding: 0 14px;
+        border: 0;
+        clip-path: var(--notch);
+        background: var(--ink);
+        color: var(--bone);
+        font:
+          600 14px Nunito,
+          system-ui,
+          sans-serif;
+        cursor: pointer;
+      }
+      .controls button:not([hidden]) {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .controls button:hover {
+        color: var(--honey);
+      }
+      .controls button:focus-visible {
+        outline: 2px solid var(--honey);
+        outline-offset: -6px;
+      }
+      #fx-toggle::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        box-shadow: inset 0 0 0 2px currentColor;
+      }
+      #fx-toggle[aria-pressed="true"]::before {
+        background: var(--honey);
+        box-shadow: none;
+      }
+      .hint {
+        padding: 0 14px;
+        line-height: 40px;
+        background: var(--ink);
+        clip-path: var(--notch);
+      }
+      body:not(.fx) .hint,
+      body:not(.fx) #replay {
+        display: none;
+      }
 
-<article class="card">
-<h3>Ranked SMP Remake</h3>
-<p class="status">In progress</p>
-<a rel="noopener noreferrer" class="btn small" href="https://discord.gg/syntaxstudios">Follow it on our Discord</a>
-</article>
-<article class="card featured">
-<h3>More tiny remakes and side projects</h3>
-<p>There are more of my small remakes and side projects, free on our Discord server.</p>
-<a rel="noopener noreferrer" class="btn small" href="https://discord.gg/syntaxstudios">Find them on our Discord</a>
-</article>
-</div>
+      /* Every section sets its own colors below. The ::before is the broken edge at the top. */
+      section {
+        position: relative;
+        padding: 112px 0 144px;
+        background: var(--bg);
+        color: var(--fg);
+      }
+      section::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 100%;
+        height: 32px;
+        margin-bottom: -1px;
+        background:
+          linear-gradient(90deg, var(--bg) 64px, transparent 0) 0 100%/384px 12px repeat-x,
+          linear-gradient(90deg, transparent 128px, var(--bg) 0 192px, transparent 0) 0 100%/384px 32px repeat-x,
+          linear-gradient(90deg, transparent 192px, var(--bg) 0 288px, transparent 0) 0 100%/384px 20px repeat-x;
+      }
+      h2 {
+        font-size: clamp(44px, 10.5vw, 152px);
+        line-height: 0.95;
+        margin-bottom: 56px;
+        color: var(--h);
+        text-shadow:
+          0 0.03em 0 var(--hs),
+          0 0.06em 0 var(--hs),
+          0 0.09em 0 var(--hs);
+      }
+      #projects {
+        --bg: var(--ink);
+        --fg: var(--ink);
+        --h: var(--honey);
+        --hs: #a8500c;
+      }
+      #skills {
+        --bg: var(--honey);
+        --fg: var(--ink);
+        --h: var(--ink);
+        --hs: #e08f12;
+      }
+      #contact {
+        --bg: var(--flux);
+        --fg: var(--ink);
+        --h: #fff;
+        --hs: var(--ink);
+      }
 
-<h2>What I do</h2>
-<div class="card">
-<p><strong>Skript development:</strong> game mechanics and server systems, with SkBee and skript-reflect.</p>
-<p><strong>Team leadership:</strong> running Syntax Studios and its projects.</p>
-</div>
+      /* Project blocks. 12 columns, w3 to w12 is how many a block takes up. */
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: 16px;
+      }
+      .card {
+        position: relative;
+        grid-column: span 4;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding: 32px 28px 36px;
+        background: var(--c);
+        clip-path: var(--notch);
+        box-shadow:
+          inset 0 8px 0 rgba(255, 255, 255, 0.4),
+          inset 0 -12px 0 rgba(6, 16, 28, 0.22);
+      }
+      .w3 {
+        grid-column: span 3;
+      }
+      .w5 {
+        grid-column: span 5;
+      }
+      .w8 {
+        grid-column: span 8;
+      }
+      .w12 {
+        grid-column: 1/-1;
+      }
+      .card h3 {
+        font-size: 28px;
+        line-height: 32px;
+        overflow-wrap: break-word;
+      }
+      .card p:not(.status) {
+        max-width: 34rem;
+      }
+      .emblem {
+        width: 96px;
+        height: 96px;
+        margin-bottom: 16px;
+        fill: currentColor;
+        shape-rendering: crispEdges;
+      }
+      .fx .card:hover .emblem {
+        animation: rattle 0.3s steps(4);
+      }
+      @keyframes rattle {
+        25% {
+          transform: translate(-4px, 4px);
+        }
+        50% {
+          transform: translate(4px, -4px);
+        }
+        75% {
+          transform: translate(-4px, 0);
+        }
+      }
+      .status {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 14px;
+        line-height: 20px;
+        font-weight: 800;
+      }
+      .status::before {
+        content: "";
+        flex: none;
+        width: 12px;
+        height: 12px;
+        background: currentColor;
+      }
+      .status.off::before,
+      .status.wip::before {
+        background: none;
+        box-shadow: inset 0 0 0 3px currentColor;
+      }
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 16px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        font-size: 14px;
+        font-weight: 800;
+      }
+      .links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: auto;
+        padding-top: 12px;
+      }
+      .links a {
+        padding: 10px 14px 12px;
+        background: var(--ink);
+        color: var(--c);
+        clip-path: polygon(
+          0 4px,
+          4px 4px,
+          4px 0,
+          calc(100% - 4px) 0,
+          calc(100% - 4px) 4px,
+          100% 4px,
+          100% calc(100% - 4px),
+          calc(100% - 4px) calc(100% - 4px),
+          calc(100% - 4px) 100%,
+          4px 100%,
+          4px calc(100% - 4px),
+          0 calc(100% - 4px)
+        );
+        font-size: 17px;
+        line-height: 20px;
+        font-weight: 400;
+        text-decoration: none;
+      }
+      .links a:hover {
+        color: #fff;
+        background: #1b3350;
+      }
+      .links a:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: -5px;
+      }
 
-<h2>Contact</h2>
-<div class="card">
-<p>Discord: <strong>that.bear</strong> or <strong>dont_ask_why2</strong></p>
-<p>Community: <a rel="noopener noreferrer" href="https://discord.gg/syntaxstudios">discord.gg/syntaxstudios</a></p>
-</div>
-<footer>BountyBear · Syntax Studios</footer>
-</main>
-</body>
+      .bliss {
+        min-height: 480px;
+        justify-content: center;
+        padding: 56px;
+        background: repeating-linear-gradient(135deg, var(--cyan) 0 48px, #4bc8f5 48px 96px);
+      }
+      .bliss h3 {
+        font-size: clamp(36px, 6vw, 80px);
+        line-height: 1.05;
+        max-width: 58%;
+      }
+      .bliss p:not(.status) {
+        max-width: min(34rem, 58%);
+        font-size: 20px;
+        line-height: 30px;
+      }
+      .bliss > * {
+        position: relative;
+      }
+      .bliss > .emblem {
+        display: none;
+      }
+      .bliss .shot {
+        position: absolute;
+        right: 32px;
+        top: 50%;
+        width: min(38%, 440px);
+        height: auto;
+        aspect-ratio: 1;
+        translate: 0 -50%;
+      }
+      .bliss .links {
+        margin-top: 0;
+      }
+      /* Angel vs Demon: half and half */
+      .duel {
+        background: linear-gradient(115deg, var(--bone) 50%, var(--ember) 50%);
+      }
+      /* Ranked SMP isn't done yet, so it gets warning tape */
+      .taped {
+        --c: var(--honey);
+        color: var(--bone);
+        background:
+          linear-gradient(var(--ink-2), var(--ink-2)) 50% / calc(100% - 32px) calc(100% - 32px) no-repeat,
+          repeating-linear-gradient(135deg, var(--honey) 0 16px, var(--ink) 16px 32px);
+        box-shadow: none;
+        padding: 40px;
+      }
+      .taped .links a {
+        background: var(--honey);
+        color: var(--ink);
+      }
+
+      /* What I do and Contact */
+      .pair {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      .stat {
+        padding: 48px 40px 56px;
+        background: var(--ink);
+        color: var(--bone);
+        clip-path: var(--notch);
+        box-shadow: inset 0 -12px 0 rgba(255, 255, 255, 0.08);
+      }
+      .stat h3 {
+        margin-bottom: 16px;
+        font-size: clamp(28px, 3.8vw, 52px);
+        line-height: 1;
+        color: var(--honey);
+      }
+      .stat p {
+        font-size: 20px;
+        line-height: 30px;
+      }
+      dt {
+        font-size: 18px;
+        font-weight: 800;
+      }
+      dd {
+        margin: 4px 0 40px;
+      }
+      .big {
+        display: block;
+        font-size: clamp(28px, 7vw, 96px);
+        line-height: 1.05;
+        overflow-wrap: anywhere;
+      }
+      .or {
+        font-size: 20px;
+        font-weight: 800;
+      }
+      #contact .btn {
+        font-size: clamp(15px, 3vw, 32px);
+        padding: 0 32px 6px;
+        min-height: 88px;
+      }
+      footer {
+        padding: 32px 40px;
+        text-align: center;
+        background: var(--ink);
+      }
+
+      @media (max-width: 1000px) {
+        .grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .card,
+        .w3,
+        .w5 {
+          grid-column: auto;
+        }
+        .w8,
+        .w12 {
+          grid-column: 1/-1;
+        }
+      }
+      @media (max-width: 700px) {
+        .wrap {
+          padding: 0 20px;
+        }
+        .stage {
+          --s: min(21.4vw, 20svh);
+        }
+        .pitch,
+        .controls {
+          max-width: none;
+        }
+        #gem {
+          position: static;
+          display: block;
+          width: min(64vw, 34svh);
+          margin: 0 auto -8px;
+        }
+
+        .pitch .btn {
+          flex: 1;
+          justify-content: center;
+          min-height: 64px;
+          padding: 0 12px 6px;
+          font-size: 15px;
+          text-align: center;
+        }
+        section {
+          padding: 72px 0 104px;
+        }
+        h2 {
+          margin-bottom: 32px;
+        }
+        .grid,
+        .pair {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .bliss {
+          padding: 40px 28px 0;
+          min-height: 0;
+        }
+        .bliss .shot {
+          order: 9;
+          position: static;
+          translate: none;
+          width: 80%;
+          margin: 0 auto 28px;
+        }
+        .bliss h3,
+        .bliss p:not(.status) {
+          max-width: none;
+        }
+        .stat {
+          padding: 36px 28px 44px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .btn {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <canvas id="tunnel" aria-hidden="true"></canvas>
+        <div class="wrap">
+          <!-- One <i> per letter so they can fall one by one. Screen readers get the normal name. -->
+          <div class="stage">
+            <h1>
+              <span class="sr">BountyBear</span
+              ><span class="word" aria-hidden="true"><i>B</i><i>O</i><i>U</i><i>N</i><i>T</i><i>Y</i></span
+              ><span class="word" aria-hidden="true"><i>B</i><i>E</i><i>A</i><i>R</i></span>
+            </h1>
+            <button id="gem" type="button" aria-label="Fire the Flux beam">
+              <img class="gem-img" src="flux-still.webp" alt="" width="470" height="470" />
+            </button>
+            <div class="pitch">
+              <p>
+                I code Minecraft stuff in Skript and run <strong>Syntax Studios</strong> (it used to be called
+                EvokerCord). We remake SMPs, and I lead the team.
+              </p>
+              <a rel="noopener noreferrer" class="btn honey" href="https://github.com/EvokerCord">Our GitHub</a>
+              <a rel="noopener noreferrer" class="btn bone" href="https://discord.gg/syntaxstudios">Join our Discord</a>
+            </div>
+            <div class="controls">
+              <span class="hint">Click anywhere to shoot, hold to charge</span>
+              <button id="fx-toggle" type="button" aria-pressed="false" hidden>Effects</button>
+              <button id="replay" type="button">Replay intro</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section id="projects">
+        <div class="wrap">
+          <h2>Projects</h2>
+          <div class="grid">
+            <article class="card w12 cyan bliss">
+              <img class="shot gem-img" src="flux-still.webp" alt="" width="470" height="470" />
+              <p class="status">Published · I coded it and led the team</p>
+              <h3>Bliss SMP Chapter 3 Remake</h3>
+              <p>
+                Our fan remake of Bliss SMP Chapter 3, for Minecraft 1.21.11. It has the gems, a Gold Gem, Binding Vows
+                and custom particles, and the team made the texture pack.
+              </p>
+              <ul class="tags">
+                <li>Skript</li>
+                <li>Paper</li>
+                <li>Minecraft 1.21.11</li>
+              </ul>
+              <div class="links">
+                <a
+                  rel="noopener noreferrer"
+                  href="https://github.com/EvokerCord/Bliss-Chapter-3-Remake"
+                  aria-label="Bliss SMP Chapter 3 Remake repository"
+                  >Repository</a
+                >
+                <a rel="noopener noreferrer" href="https://discord.gg/syntaxstudios">Discord</a>
+              </div>
+            </article>
+            <article class="card w5 bone">
+              <svg class="emblem" viewBox="0 0 12 12" aria-hidden="true">
+                <path
+                  d="M1 1h10v1h-10zM1 2h1v1h-1zM6 2h5v1h-5zM1 3h1v1h-1zM6 3h5v1h-5zM1 4h1v1h-1zM3 4h2v1h-2zM6 4h1v1h-1zM9 4h2v1h-2zM1 5h1v1h-1zM3 5h2v1h-2zM6 5h1v1h-1zM9 5h2v1h-2zM1 6h1v1h-1zM6 6h5v1h-5zM1 7h1v1h-1zM6 7h5v1h-5zM1 8h1v1h-1zM3 8h1v1h-1zM6 8h1v1h-1zM9 8h2v1h-2zM2 9h1v1h-1zM4 9h3v1h-3zM8 9h2v1h-2zM3 10h1v1h-1zM6 10h3v1h-3zM4 11h4v1h-4z"
+                />
+              </svg>
+              <p class="status off">Discontinued</p>
+              <h3>Friend or Foe Remake</h3>
+              <p>
+                For SMPs with your friends. Lives are limited, the mace has its own rules, and PvP is off until it
+                randomly turns on, which isn't often. The timer for it is in the action bar.
+              </p>
+              <ul class="tags">
+                <li>Skript</li>
+                <li>SkBee</li>
+                <li>SMP</li>
+              </ul>
+              <div class="links">
+                <a
+                  rel="noopener noreferrer"
+                  href="https://github.com/EvokerCord/Friend-Or-Foe-Remake"
+                  aria-label="Friend or Foe Remake repository"
+                  >Repository</a
+                >
+                <a rel="noopener noreferrer" href="https://discord.gg/syntaxstudios">Discord</a>
+              </div>
+            </article>
+            <article class="card w3 ember">
+              <svg class="emblem" viewBox="0 0 12 12" aria-hidden="true">
+                <path
+                  d="M2 1h2v1h-2zM8 1h2v1h-2zM1 2h3v1h-3zM8 2h3v1h-3zM1 3h3v1h-3zM8 3h3v1h-3zM0 4h4v1h-4zM8 4h4v1h-4zM0 5h12v1h-12zM0 6h12v1h-12zM0 7h4v1h-4zM8 7h4v1h-4zM1 8h3v1h-3zM8 8h3v1h-3zM1 9h3v1h-3zM8 9h3v1h-3zM2 10h2v1h-2zM8 10h2v1h-2z"
+                />
+              </svg>
+              <p class="status">Made by me</p>
+              <h3>Strength SMP S3 Remake</h3>
+              <p>The first ever Skript remake of Strength SMP Season 3</p>
+              <div class="links">
+                <a rel="noopener noreferrer" href="https://discord.gg/syntaxstudios">Discord</a>
+              </div>
+            </article>
+            <article class="card honey">
+              <svg class="emblem" viewBox="0 0 12 12" aria-hidden="true">
+                <path
+                  d="M2 1h2v1h-2zM5 1h2v1h-2zM8 1h2v1h-2zM1 2h10v1h-10zM1 3h2v1h-2zM4 3h2v1h-2zM7 3h2v1h-2zM10 3h2v1h-2zM1 4h2v1h-2zM4 4h2v1h-2zM7 4h2v1h-2zM10 4h2v1h-2zM1 5h10v1h-10zM0 6h3v1h-3zM8 6h4v1h-4zM0 7h2v1h-2zM3 7h8v1h-8zM0 8h11v1h-11zM1 9h9v1h-9zM2 10h7v1h-7zM2 11h7v1h-7z"
+                />
+              </svg>
+              <p class="status">Made by me</p>
+              <h3>Strength SMP S4 Remake</h3>
+              <p>
+                Free, and tested on 1.21.11. HyperDondon helped me with the item displays, and the resource pack is from
+                doomwen's remake.
+              </p>
+              <div class="links">
+                <a
+                  rel="noopener noreferrer"
+                  href="https://github.com/EvokerCord/Strength-S4-Remake"
+                  aria-label="Strength SMP S4 Remake repository"
+                  >Repository</a
+                >
+                <a rel="noopener noreferrer" href="https://discord.gg/syntaxstudios">Discord</a>
+              </div>
+            </article>
+            <article class="card flux">
+              <svg class="emblem" viewBox="0 0 12 12" aria-hidden="true">
+                <path
+                  d="M6 0h1v1h-1zM8 0h2v1h-2zM4 1h6v1h-6zM11 1h1v1h-1zM4 2h8v1h-8zM3 3h4v1h-4zM9 3h2v1h-2zM4 4h3v1h-3zM9 4h3v1h-3zM3 5h9v1h-9zM5 6h6v1h-6zM4 7h3v1h-3zM8 7h1v1h-1zM3 8h3v1h-3zM2 9h3v1h-3zM1 10h3v1h-3zM1 11h2v1h-2z"
+                />
+              </svg>
+              <p class="status">I coded it, with Moonivyy</p>
+              <h3>Mace SMP (Sharpness 3 Maces)</h3>
+              <p>This one is all about the maces</p>
+              <div class="links">
+                <a
+                  rel="noopener noreferrer"
+                  href="https://github.com/EvokerCord/Mace_Smp"
+                  aria-label="Mace SMP repository"
+                  >Repository</a
+                >
+                <a rel="noopener noreferrer" href="https://discord.gg/syntaxstudios">Discord</a>
+              </div>
+            </article>
+            <article class="card w5 red">
+              <svg class="emblem" viewBox="0 0 12 12" aria-hidden="true">
+                <path
+                  d="M2 1h3v1h-3zM7 1h3v1h-3zM1 2h4v1h-4zM6 2h5v1h-5zM0 3h4v1h-4zM5 3h7v1h-7zM0 4h3v1h-3zM4 4h8v1h-8zM0 5h12v1h-12zM0 6h12v1h-12zM1 7h10v1h-10zM2 8h8v1h-8zM3 9h6v1h-6zM4 10h4v1h-4zM5 11h2v1h-2z"
+                />
+              </svg>
+              <p class="status">Made by me</p>
+              <h3>Lifesteal SMP</h3>
+              <p>You can go up to 20 hearts. Natural deaths cost you hearts, and dead players can be revived.</p>
+              <div class="links">
+                <a
+                  rel="noopener noreferrer"
+                  href="https://github.com/EvokerCord/Lifesteal-Smp-Skript"
+                  aria-label="Lifesteal SMP repository"
+                  >Repository</a
+                >
+                <a rel="noopener noreferrer" href="https://discord.gg/syntaxstudios">Discord</a>
+              </div>
+            </article>
+            <article class="card w3 cyan">
+              <svg class="emblem" viewBox="0 0 12 12" aria-hidden="true">
+                <path
+                  d="M0 0h12v1h-12zM0 1h1v1h-1zM11 1h1v1h-1zM0 2h12v1h-12zM0 3h2v1h-2zM10 3h2v1h-2zM0 4h2v1h-2zM3 4h1v1h-1zM10 4h2v1h-2zM0 5h2v1h-2zM4 5h1v1h-1zM10 5h2v1h-2zM0 6h2v1h-2zM5 6h1v1h-1zM10 6h2v1h-2zM0 7h2v1h-2zM4 7h1v1h-1zM10 7h2v1h-2zM0 8h2v1h-2zM3 8h1v1h-1zM6 8h3v1h-3zM10 8h2v1h-2zM0 9h2v1h-2zM10 9h2v1h-2zM0 10h12v1h-12zM0 11h12v1h-12z"
+                />
+              </svg>
+              <p class="status">Made by me</p>
+              <h3>SMP Essentials</h3>
+              <p>
+                Commands for pearls, shields, potions, maces, PvP and enchant limits, so you decide what your SMP allows
+              </p>
+              <div class="links">
+                <a
+                  rel="noopener noreferrer"
+                  href="https://github.com/EvokerCord/Smp-Essentials"
+                  aria-label="SMP Essentials repository"
+                  >Repository</a
+                >
+                <a rel="noopener noreferrer" href="https://discord.gg/syntaxstudios">Discord</a>
+              </div>
+            </article>
+            <article class="card w3 honey">
+              <svg class="emblem" viewBox="0 0 12 12" aria-hidden="true">
+                <path
+                  d="M1 1h1v1h-1zM5 1h2v1h-2zM10 1h1v1h-1zM1 2h1v1h-1zM5 2h2v1h-2zM10 2h1v1h-1zM1 3h2v1h-2zM4 3h4v1h-4zM9 3h2v1h-2zM1 4h10v1h-10zM1 5h10v1h-10zM1 6h10v1h-10zM1 7h2v1h-2zM4 7h1v1h-1zM7 7h1v1h-1zM9 7h2v1h-2zM1 8h10v1h-10zM1 10h10v1h-10z"
+                />
+              </svg>
+              <p class="status">Skript project</p>
+              <h3>God Mace</h3>
+              <p>A super mace I made for a friend, then released for everyone</p>
+              <div class="links">
+                <a
+                  rel="noopener noreferrer"
+                  href="https://github.com/EvokerCord/God-Mace-Skript"
+                  aria-label="God Mace repository"
+                  >Repository</a
+                >
+                <a rel="noopener noreferrer" href="https://discord.gg/syntaxstudios">Discord</a>
+              </div>
+            </article>
+            <article class="card bone">
+              <svg class="emblem" viewBox="0 0 12 12" aria-hidden="true">
+                <path
+                  d="M2 0h1v1h-1zM2 1h7v1h-7zM2 2h9v1h-9zM2 3h10v1h-10zM2 4h9v1h-9zM2 5h10v1h-10zM2 6h9v1h-9zM2 7h7v1h-7zM2 8h1v1h-1zM2 9h1v1h-1zM1 10h3v1h-3zM0 11h5v1h-5z"
+                />
+              </svg>
+              <p class="status">First remake</p>
+              <h3>Marks SMP Remake</h3>
+              <p>The first one I ever made. The owner said I could share it.</p>
+              <div class="links">
+                <a
+                  rel="noopener noreferrer"
+                  href="https://github.com/EvokerCord/Marks-Smp-Remake"
+                  aria-label="Marks SMP Remake repository"
+                  >Repository</a
+                >
+                <a rel="noopener noreferrer" href="https://discord.gg/syntaxstudios">Discord</a>
+              </div>
+            </article>
+            <article class="card w5 ember duel">
+              <svg class="emblem" viewBox="0 0 12 12" aria-hidden="true">
+                <path
+                  d="M2 0h6v1h-6zM1 1h1v1h-1zM8 1h1v1h-1zM2 2h6v1h-6zM1 4h1v1h-1zM10 4h1v1h-1zM1 5h2v1h-2zM9 5h2v1h-2zM1 6h10v1h-10zM1 7h2v1h-2zM5 7h2v1h-2zM9 7h2v1h-2zM1 8h2v1h-2zM5 8h2v1h-2zM9 8h2v1h-2zM1 9h10v1h-10zM2 10h1v1h-1zM9 10h1v1h-1zM3 11h6v1h-6z"
+                />
+              </svg>
+              <p class="status off">Unfinished</p>
+              <h3>Angel vs Demon SMP Remake</h3>
+              <p>It has roles, levels, deathban and a mace crafting event. The owner is fine with me sharing it.</p>
+              <div class="links">
+                <a
+                  rel="noopener noreferrer"
+                  href="https://github.com/EvokerCord/Angel-vs-Demon-Smp-Remake"
+                  aria-label="Angel vs Demon SMP Remake repository"
+                  >Repository</a
+                >
+                <a rel="noopener noreferrer" href="https://discord.gg/syntaxstudios">Discord</a>
+              </div>
+            </article>
+            <article class="card taped">
+              <svg class="emblem" viewBox="0 0 12 12" aria-hidden="true">
+                <path
+                  d="M5 0h2v1h-2zM4 1h4v1h-4zM5 2h2v1h-2zM4 3h4v1h-4zM4 4h4v1h-4zM1 5h7v1h-7zM0 6h8v1h-8zM0 7h8v1h-8zM9 7h2v1h-2zM0 8h12v1h-12zM0 9h12v1h-12zM0 10h12v1h-12zM0 11h12v1h-12z"
+                />
+              </svg>
+              <p class="status wip">In progress</p>
+              <h3>Ranked SMP Remake</h3>
+              <div class="links">
+                <a rel="noopener noreferrer" href="https://discord.gg/syntaxstudios">Follow it on Discord</a>
+              </div>
+            </article>
+            <article class="card w8 flux">
+              <svg class="emblem" viewBox="0 0 12 12" aria-hidden="true">
+                <path
+                  d="M4 0h4v1h-4zM4 1h1v1h-1zM7 1h1v1h-1zM4 2h1v1h-1zM7 2h1v1h-1zM4 3h4v1h-4zM1 5h4v1h-4zM7 5h4v1h-4zM1 6h1v1h-1zM4 6h1v1h-1zM7 6h4v1h-4zM1 7h1v1h-1zM4 7h1v1h-1zM7 7h4v1h-4zM1 8h4v1h-4zM7 8h4v1h-4zM0 10h12v1h-12zM0 11h12v1h-12z"
+                />
+              </svg>
+              <h3>More tiny remakes and side projects</h3>
+              <p>I have more small remakes and side projects, and they're all free on our Discord</p>
+              <div class="links">
+                <a rel="noopener noreferrer" href="https://discord.gg/syntaxstudios">Find them on Discord</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="skills">
+        <div class="wrap">
+          <h2>What I do</h2>
+          <div class="pair">
+            <div class="stat">
+              <h3>Skript development</h3>
+              <p>I code game mechanics and server systems, and I use SkBee and skript-reflect for it</p>
+            </div>
+            <div class="stat">
+              <h3>Team leadership</h3>
+              <p>I run Syntax Studios and keep its projects going</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="wrap">
+          <h2>Contact</h2>
+          <dl>
+            <dt>Message me on Discord</dt>
+            <dd>
+              <span class="big">that.bear</span> <span class="or">or</span> <span class="big">dont_ask_why2</span>
+            </dd>
+            <dt>Or join the server</dt>
+            <dd>
+              <a rel="noopener noreferrer" class="btn honey" href="https://discord.gg/syntaxstudios"
+                >discord.gg/syntaxstudios</a
+              >
+            </dd>
+          </dl>
+        </div>
+      </section>
+    </main>
+    <footer>BountyBear · Syntax Studios</footer>
+    <!-- Particles are drawn on this, on top of the whole page -->
+    <canvas id="fx" aria-hidden="true"></canvas>
+  </body>
 </html>
